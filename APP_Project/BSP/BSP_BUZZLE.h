@@ -1,0 +1,30 @@
+#ifndef __BSP_BUZZLE_H__
+#define __BSP_BUZZLE_H__
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+
+#include "stm32f4xx.h"
+#include "tim.h"
+//蜂鸣器底层驱动 PE 5 TIM9 CHANNEL 1
+
+#define BSP_BUZZLE_TIM TIM9
+#define BSP_BUZZLE_TIM_CHANNEL TIM_CHANNEL_1
+#define BSP_BUZZLE_TIM_CHANNEL_HANDLE (&htim9)
+#define BSP_BUZZLE_START HAL_TIM_PWM_Start(BSP_BUZZLE_TIM_CHANNEL_HANDLE, BSP_BUZZLE_TIM_CHANNEL)
+#define BSP_BUZZLE_STOP HAL_TIM_PWM_Stop(BSP_BUZZLE_TIM_CHANNEL_HANDLE, BSP_BUZZLE_TIM_CHANNEL)
+#define BSP_BUZZLE_SET_DUTY(x) __HAL_TIM_SET_COMPARE(BSP_BUZZLE_TIM_CHANNEL_HANDLE, BSP_BUZZLE_TIM_CHANNEL, x)
+
+void BSP_BUZZLE_Init(void);
+
+void BSP_BUZZLE_Stop(void);
+
+void BSP_BUZZLE_WARNING_VOICE(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
